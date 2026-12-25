@@ -246,7 +246,7 @@ curl -s -o nul -w "%{http_code}\n" http://localhost:8080/JavaEEwork/pages/user/l
 
 ### 7.0 一键验证脚本（实验七加固）
 
-项目提供 `deploy/verify.bat`，一次检查登录页、健康检查页与公开 Action：
+项目提供 `deploy/verify.bat`，一次检查登录页、健康检查页、公开 Action，并追加 R1~R4 业务规则相关 HTTP 入口检查（未登录访问受保护 Action 应被 `LoginFilter` 302 拦截，公开书单入口应为 200）；页面提示与规则级断言见 `docs/测试/测试用例与测试报告.md` 与带地址栏截图。
 
 ```bat
 call deploy\verify.bat
@@ -365,6 +365,6 @@ tasklist /FI "PID eq <上一步的PID>"
 - [ ] `mvn clean package` 输出 BUILD SUCCESS，WAR 存在
 - [ ] `webapps` 下 WAR 已解压出 `JavaEEwork` 目录
 - [ ] `curl` 登录页返回 200
-- [ ] `call deploy\verify.bat` 三项均为 200，`health.jsp` 返回 `status=ok`
+- [ ] `call deploy\verify.bat`：登录页/健康检查/公开书单 3 项为 200，`health.jsp` 返回 `status=ok`；R1/R3/R4 入口未登录返回 302、R2 返回 200
 - [ ] 局域网其它设备能打开登录页
 - [ ] 七步业务闭环全部通过（含 4 条业务规则的拒绝提示）
