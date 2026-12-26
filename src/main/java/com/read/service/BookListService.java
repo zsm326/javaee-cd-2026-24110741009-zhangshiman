@@ -91,7 +91,7 @@ public class BookListService {
         }
     }
 
-    /** 删除书单：只有创建者可以删除（R4） */
+    /** 删除书单：只有创建者可以删除（R4：Service 校验 + DAO 层 WHERE user_id 第二道防线） */
     public void delete(int listId, int operatorId) {
         BookList db = bookListDao.findById(listId);
         if (db == null) {
@@ -100,7 +100,10 @@ public class BookListService {
         if (!db.getUserId().equals(operatorId)) {
             throw new BizException("只能删除自己创建的书单");
         }
-        bookListDao.delete(listId);
+        int rows = bookListDao.deleteByIdAndUserId(listId, operatorId);
+        if (rows != 1) {
+            throw new BizException("只能删除自己创建的书单");
+        }
     }
 
     /**

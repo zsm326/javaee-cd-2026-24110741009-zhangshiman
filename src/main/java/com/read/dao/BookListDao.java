@@ -101,6 +101,19 @@ public class BookListDao {
         }
     }
 
+    /** 删除书单（R4 第二道防线：WHERE 追加 user_id，防止越权删除） */
+    public int deleteByIdAndUserId(int id, int userId) {
+        String sql = "DELETE FROM book_list WHERE id = ? AND user_id = ?";
+        try (Connection conn = DBUtil.getConnection();
+             PreparedStatement ps = conn.prepareStatement(sql)) {
+            ps.setInt(1, id);
+            ps.setInt(2, userId);
+            return ps.executeUpdate();
+        } catch (SQLException e) {
+            throw new RuntimeException("删除书单失败", e);
+        }
+    }
+
     /** 按id查询书单 */
     public BookList findById(int id) {
         String sql = "SELECT l.*, u.nickname, mu.nickname AS modify_name FROM book_list l " +
